@@ -1,0 +1,14 @@
+INSERT INTO Acougue.fornecedores (nome_fornecedor, CNPJ, logradouro, bairro, numero) VALUES 
+('Frigorífico Boi Gordo', '11111111000111', 'Rodovia do Gado', 'Industrial', '100'),
+('Granja Sol Nascente', '22222222000122', 'Estrada do Campo', 'Rural', '20'),
+('Embutidos do Sul', '33333333000133', 'Rua das Flores', 'Centro', '300'),
+('Cooperativa Oeste', '44444444000144', 'Av. Brasil', 'Lapa', '50'),
+('Importadora Prime', '55555555000155', 'Rua do Porto', 'Cais', '10');
+
+INSERT INTO Acougue.contato (telefone, email, id_fornecedor) VALUES 
+('(11) 99999-1001', 'vendas@boigordo.com', 1),
+('(11) 99999-1002', 'financeiro@boigordo.com', 1),
+('(41) 98888-2001', 'comercial@granjasol.com', 2),
+('(51) 97777-3001', 'pedidos@embutidossul.com', 3),
+('(67) 96666-4001', 'vendas@coopoeste.com', 4),
+('(21) 95555-5001', 'contato@prime.com', 5);

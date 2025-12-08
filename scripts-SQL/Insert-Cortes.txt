@@ -1,0 +1,13 @@
+INSERT INTO Acougue.cortes (nome_corte, tipo_carne, preco_kg) VALUES 
+('Picanha Premium', 'Bovina', 89.90),
+('Alcatra Completa', 'Bovina', 49.90),
+('Filé de Peito', 'Ave', 22.50),
+('Costela Gaúcha', 'Bovina', 29.90),
+('Linguiça Toscana', 'Suína', 18.00),
+('Acém Moído', 'Bovina', 28.00),
+('Coxa Sobrecoxa', 'Ave', 14.50),
+('Maminha', 'Bovina', 42.00),
+('Cupim', 'Bovina', 35.00),
+('Filé Mignon', 'Bovina', 95.00),
+('Pernil', 'Suína', 22.00),
+('Costelinha', 'Suína', 32.00);

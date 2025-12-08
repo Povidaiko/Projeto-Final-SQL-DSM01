@@ -1,0 +1,120 @@
+1-Relatório de Estoque Crítico (O que vai vencer?)
+
+SELECT 
+    c.nome_corte,
+    l.data_validade,
+    l.peso_atual_kg,
+    f.nome_fornecedor
+FROM Acougue.lote l
+JOIN Acougue.cortes c ON l.id_corte = c.id_corte
+JOIN Acougue.fornecedores f ON l.id_fornecedor = f.id_fornecedor
+WHERE l.peso_atual_kg > 0 
+  AND l.data_validade BETWEEN CURRENT_DATE AND (CURRENT_DATE + INTERVAL '15 days')
+ORDER BY l.data_validade ASC;
+
+2-Ranking de Vendas por Tipo de Carne
+
+SELECT 
+    c.tipo_carne,
+    SUM(iv.peso_vendido_kg) as total_peso_vendido,
+    SUM(iv.valor_total) as receita_total
+FROM Acougue.itens_venda iv
+JOIN Acougue.lote l ON iv.id_lote = l.id_lote
+JOIN Acougue.cortes c ON l.id_corte = c.id_corte
+GROUP BY c.tipo_carne
+ORDER BY receita_total DESC;
+
+3-Cotação de Preços
+
+SELECT 
+    f.nome_fornecedor,
+    cat.preco_cotacao,
+    cat.prazo_entrega_dias
+FROM Acougue.catalogo_fornecedor cat
+JOIN Acougue.fornecedores f ON cat.id_fornecedor = f.id_fornecedor
+JOIN Acougue.cortes c ON cat.id_corte = c.id_corte
+WHERE c.nome_corte = 'Picanha Premium'
+ORDER BY cat.preco_cotacao ASC;
+
+4-Auditoria de Prejuízos (Descartes)
+
+SELECT 
+    f.nome_fornecedor,
+    COUNT(d.id_descarte) as qtd_ocorrencias,
+    SUM(d.peso_descarte_kg) as total_kilos_jogados_fora
+FROM Acougue.descartes d
+JOIN Acougue.lote l ON d.id_lote = l.id_lote
+JOIN Acougue.fornecedores f ON l.id_fornecedor = f.id_fornecedor
+GROUP BY f.nome_fornecedor
+ORDER BY total_kilos_jogados_fora DESC;
+
+5-Histórico de Vendas Recente
+
+SELECT 
+    iv.data_hora_venda,
+    c.nome_corte,
+    iv.peso_vendido_kg,
+    iv.valor_total
+FROM Acougue.itens_venda iv
+JOIN Acougue.lote l ON iv.id_lote = l.id_lote
+JOIN Acougue.cortes c ON l.id_corte = c.id_corte
+WHERE iv.data_hora_venda >= (CURRENT_DATE - INTERVAL '7 days')
+ORDER BY iv.data_hora_venda DESC;
+
+6-Contatos para Reposição Urgente
+
+SELECT 
+    f.nome_fornecedor,
+    cont.telefone,
+    cont.email,
+    cat.prazo_entrega_dias
+FROM Acougue.catalogo_fornecedor cat
+JOIN Acougue.fornecedores f ON cat.id_fornecedor = f.id_fornecedor
+JOIN Acougue.cortes c ON cat.id_corte = c.id_corte
+JOIN Acougue.contato cont ON f.id_fornecedor = cont.id_fornecedor
+WHERE c.nome_corte = 'Alcatra Completa'
+ORDER BY cat.prazo_entrega_dias ASC;
+
+7-Valorização do Estoque Atual
+
+SELECT 
+    c.nome_corte,
+    l.peso_atual_kg,
+    c.preco_kg as preco_venda_atual,
+    (l.peso_atual_kg * c.preco_kg) as valor_estimado_estoque
+FROM Acougue.lote l
+JOIN Acougue.cortes c ON l.id_corte = c.id_corte
+WHERE l.peso_atual_kg > 0
+ORDER BY valor_estimado_estoque DESC;
+
+8-Análise de Motivos de Descarte
+
+SELECT 
+    motivo,
+    COUNT(id_descarte) as quantidade_casos,
+    SUM(peso_descarte_kg) as peso_total
+FROM Acougue.descartes
+GROUP BY motivo
+ORDER BY peso_total DESC;
+
+9-Rastreabilidade Total (Do cliente ao fornecedor)
+
+SELECT 
+    iv.id_venda,
+    c.nome_corte,
+    f.nome_fornecedor,
+    l.data_entrada,
+    l.id_lote
+FROM Acougue.itens_venda iv
+JOIN Acougue.lote l ON iv.id_lote = l.id_lote
+JOIN Acougue.cortes c ON l.id_corte = c.id_corte
+JOIN Acougue.fornecedores f ON l.id_fornecedor = f.id_fornecedor
+WHERE iv.id_venda = 10;
+
+10-Fornecedores sem Estoque Ativo (Left Join)
+
+SELECT 
+    f.nome_fornecedor
+FROM Acougue.fornecedores f
+LEFT JOIN Acougue.lote l ON f.id_fornecedor = l.id_fornecedor AND l.peso_atual_kg > 0
+WHERE l.id_lote IS NULL;

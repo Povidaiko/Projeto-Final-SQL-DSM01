@@ -1,0 +1,58 @@
+CREATE schema Acougue;
+
+CREATE TABLE Acougue.cortes (
+  id_corte SERIAL PRIMARY KEY,
+  nome_corte varchar(40) unique not null,
+  tipo_carne varchar(30) not null,
+  preco_kg decimal(7,2) not null
+);
+
+CREATE TABLE Acougue.fornecedores (
+  id_fornecedor SERIAL primary key,
+  nome_fornecedor varchar(80) not null,
+  CNPJ varchar(14) unique not null,
+  logradouro varchar(200) not null,
+  bairro varchar(30) not null,
+  numero varchar(10) not null
+);
+
+CREATE TABLE Acougue.contato (
+  id_contato SERIAL primary key,
+  telefone varchar(30) not null, 
+  email varchar(200) not null,
+  id_fornecedor int references acougue.fornecedores(id_fornecedor)
+);
+
+CREATE TABLE Acougue.lote (
+  id_lote SERIAL primary key,
+  data_entrada date not null,
+  data_validade date not null, 
+  peso_entrada_kg decimal(9,3) not null,
+  peso_atual_kg decimal(9,3) not null,
+  id_fornecedor int references acougue.fornecedores(id_fornecedor),
+  id_corte int references acougue.cortes(id_corte)
+);
+
+CREATE TABLE Acougue.itens_venda (
+  id_venda SERIAL primary key,
+  peso_vendido_kg decimal(9,3) not null,
+  data_hora_venda timestamp not null,
+  valor_total decimal(8,2) not null,
+  id_lote int references acougue.lote(id_lote)
+);
+
+CREATE TABLE Acougue.descartes (
+  id_descarte SERIAL primary key,
+  peso_descarte_kg decimal(9,3) not null,
+  motivo varchar(100) not null,
+  data_descarte date not null,
+  id_lote int references acougue.lote(id_lote)
+  );
+
+CREATE TABLE Acougue.catalogo_fornecedor (
+  id_fornecedor INT REFERENCES Acougue.fornecedores(id_fornecedor),
+  id_corte INT REFERENCES Acougue.cortes(id_corte),
+  preco_cotacao DECIMAL(10,2) NOT NULL,
+  prazo_entrega_dias INT DEFAULT 1,
+  PRIMARY KEY (id_fornecedor, id_corte) 
+);

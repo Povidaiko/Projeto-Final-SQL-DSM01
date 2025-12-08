@@ -1,0 +1,20 @@
+INSERT INTO Acougue.cortes (nome_corte, tipo_carne, preco_kg) 
+VALUES ('Wagyu A5', 'Bovina', 1200.00);
+
+SELECT * FROM Acougue.cortes;
+
+
+SELECT nome_corte, preco_kg 
+FROM Acougue.cortes 
+WHERE tipo_carne = 'Bovina' AND preco_kg > 100.00;
+
+
+UPDATE Acougue.cortes 
+SET preco_kg = 1350.50 
+WHERE nome_corte = 'Wagyu A5';
+
+SELECT * FROM Acougue.cortes WHERE nome_corte = 'Wagyu A5';
+
+
+DELETE FROM Acougue.cortes 
+WHERE nome_corte = 'Wagyu A5';
